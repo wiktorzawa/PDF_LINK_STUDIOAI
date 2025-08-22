@@ -1,0 +1,5 @@
+{
+  "name": "Copy of Shoper Docs Batch Exporter",
+  "description": "Generates a ZIP package of Shoper developer documentation from a predefined list of URLs.",
+  "requestFramePermissions": []
+}

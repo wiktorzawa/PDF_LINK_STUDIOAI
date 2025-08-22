@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoper Docs Batch Exporter</title>
+    <link rel="stylesheet" href="index.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/genai": "https://esm.sh/@google/genai@^0.7.0"
+        }
+      }
+    </script>
+    <script type="module" src="index.tsx"></script>
+</head>
+<body>
+    <main>
+        <div class="container">
+            <h1>Shoper Docs Batch Exporter</h1>
+            <p>Kliknij przycisk poniżej, aby wygenerować paczkę ZIP zawierającą pliki PDF z pełną dokumentacją deweloperską Shoper.</p>
+            <button id="startButton">Rozpocznij generowanie paczki</button>
+            <div id="progressContainer" style="display: none;">
+                <div id="progressBar">
+                    <div id="progressBarFill"></div>
+                </div>
+                <div id="statusArea"></div>
+            </div>
+            <div id="logContainer" style="display: none;">
+                <pre id="logOutput"></pre>
+            </div>
+            <a id="downloadLink" href="#" style="display: none;">Pobierz gotową paczkę dokumentacji</a>
+        </div>
+    </main>
+</body>
+</html>

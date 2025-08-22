@@ -1,0 +1,177 @@
+:root {
+    --primary-color: #007bff;
+    --primary-hover-color: #0056b3;
+    --success-color: #28a745;
+    --background-color: #f4f7f9;
+    --text-color: #333;
+    --container-bg-color: #ffffff;
+    --border-color: #e0e0e0;
+    --status-text-color: #555;
+    --progress-bar-bg: #e9ecef;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+main {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    background-color: var(--container-bg-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 2.5rem;
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+    border: 1px solid var(--border-color);
+    transition: height 0.3s ease-in-out;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--status-text-color);
+    margin-bottom: 2rem;
+}
+
+#startButton, #downloadLink {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease-in-out, transform 0.1s ease;
+    width: 100%;
+    max-width: 350px;
+    box-sizing: border-box;
+}
+
+#startButton:hover, #downloadLink:hover {
+    background-color: var(--primary-hover-color);
+}
+
+#startButton:active, #downloadLink:active {
+    transform: scale(0.98);
+}
+
+#startButton:disabled {
+    background-color: #a0a0a0;
+    cursor: not-allowed;
+}
+
+#progressContainer {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+#progressBar {
+    width: 100%;
+    background-color: var(--progress-bar-bg);
+    border-radius: 20px;
+    padding: 3px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+#progressBarFill {
+    height: 20px;
+    background-color: var(--primary-color);
+    border-radius: 20px;
+    width: 0%;
+    transition: width 0.4s ease-in-out, background-color 0.4s ease-in-out;
+    text-align: center;
+    color: white;
+    line-height: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+#statusArea {
+    font-size: 0.9rem;
+    color: var(--status-text-color);
+    min-height: 20px;
+    transition: color 0.3s ease;
+    text-align: center;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#logContainer {
+    width: 100%;
+    margin-top: 1.5rem;
+    max-height: 200px;
+    overflow-y: auto;
+    background-color: #2b2b2b;
+    border: 1px solid #444;
+    border-radius: 6px;
+    text-align: left;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+#logOutput {
+    margin: 0;
+    padding: 1rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.85rem;
+    color: #dcdcdc;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 1.5rem;
+    }
+    h1 {
+        font-size: 1.5rem;
+    }
+    p {
+        font-size: 0.9rem;
+    }
+    #startButton, #downloadLink {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+    #progressBarFill {
+        height: 16px;
+        line-height: 16px;
+    }
+    #logContainer {
+        max-height: 150px;
+    }
+    #logOutput {
+        font-size: 0.75rem;
+        padding: 0.75rem;
+    }
+}
